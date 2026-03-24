@@ -2,6 +2,7 @@ import requests
 import os
 from modules.clean import clean_text
 
+# Downloads a book from the URL, cleans it and saves it to books/ folder, reads and returns the content if already downloaded
 def download_book(book_id):
     book_path = f"books/{book_id}.txt"
     if os.path.exists(book_path):
