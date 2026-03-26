@@ -2,7 +2,6 @@ import requests
 import os
 from modules.clean import clean_text
 
-# Downloads a book from the URL, cleans it and saves it to books/ folder, reads and returns the content if already downloaded
 def download_book(book_id):
     book_path = f"books/{book_id}.txt"
     if os.path.exists(book_path):
@@ -13,3 +12,9 @@ def download_book(book_id):
     cleaned = clean_text(text)
     open(book_path, "w").write(cleaned)
     return cleaned
+
+def infos(book_id):
+    data = requests.get(f"https://gutendex.com/books/{book_id}").json()
+    authors = ", ".join([a["name"] for a in data["authors"]])
+    bookshelves = ", ".join(data["bookshelves"])
+    return {"id": str(book_id), "authors": authors, "bookshelves": bookshelves}
